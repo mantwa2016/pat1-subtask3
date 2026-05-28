@@ -1,0 +1,86 @@
+#include <iostream>
+#include <bitset>
+#include <string>
+
+using namespace std;
+
+// Function to convert Decimal to Binary
+string decimalToBinary(int decimal) {
+
+    string binary = "";
+
+    while (decimal > 0) {
+
+        binary = to_string(decimal % 2) + binary;
+        decimal = decimal / 2;
+    }
+
+    // If number is 0
+    if (binary == "") {
+        binary = "0";
+    }
+
+    return binary;
+}
+
+// Function to convert Binary to Decimal
+int binaryToDecimal(string binary) {
+
+    int decimal = 0;
+    int base = 1;
+
+    for (int i = binary.length() - 1; i >= 0; i--) {
+
+        if (binary[i] == '1') {
+
+            decimal = decimal + base;
+        }
+
+        base = base * 2;
+    }
+
+    return decimal;
+}
+
+int main() {
+
+    int choice;
+
+    cout << "===== Conversion Menu =====" << endl;
+    cout << "1. Decimal to Binary" << endl;
+    cout << "2. Binary to Decimal" << endl;
+    cout << "Enter your choice (1 or 2): ";
+    cin >> choice;
+
+    // Decimal to Binary
+    if (choice == 1) {
+
+        int decimal;
+
+        cout << "Enter a decimal number: ";
+        cin >> decimal;
+
+        cout << "Binary representation: "
+             << decimalToBinary(decimal) << endl;
+    }
+
+    // Binary to Decimal
+    else if (choice == 2) {
+
+        string binary;
+
+        cout << "Enter a binary number: ";
+        cin >> binary;
+
+        cout << "Decimal representation: "
+             << binaryToDecimal(binary) << endl;
+    }
+
+    // Invalid choice
+    else {
+
+        cout << "Invalid choice! Please select 1 or 2." << endl;
+    }
+
+    return 0;
+}
